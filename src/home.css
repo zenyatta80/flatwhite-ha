@@ -40,7 +40,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .dark .scrim { background: linear-gradient(180deg, rgba(14, 9, 6, .5) 0%, rgba(14, 9, 6, .28) 40%, rgba(14, 9, 6, .38) 100%); }
 
 /* ---------- Shared glass for shell elements (same recipe as glass.css) ---------- */
-.rail, .dock, .media-card, .rooms-card, .light-tile, .glance, .empty-room, .weather-compact {
+.rail, .dock, .media-card, .rooms-card, .light-tile, .glance, .custom-card, .empty-room, .weather-compact {
   position: relative;
   isolation: isolate;
   background: var(--glass);
@@ -56,19 +56,19 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
     calc(var(--sx, 0) * 16px) calc(var(--sy, 1) * 16px + 12px) 26px -10px var(--contact),
     calc(var(--sx, 0) * 34px) calc(var(--sy, 1) * 34px + 30px) 70px -20px var(--drop);
 }
-.rail::before, .dock::before, .media-card::before, .rooms-card::before, .light-tile::before, .glance::before, .empty-room::before, .weather-compact::before {
+.rail::before, .dock::before, .media-card::before, .rooms-card::before, .light-tile::before, .glance::before, .custom-card::before, .empty-room::before, .weather-compact::before {
   content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.6px; pointer-events: none; z-index: 3;
   background: conic-gradient(from calc(var(--ang, 315deg) - 90deg),
     var(--rim-low) 0deg, var(--rim) 62deg, var(--rim) 118deg, var(--rim-low) 175deg,
     transparent 215deg, var(--rim-low) 290deg, var(--rim-soft) 330deg, var(--rim-low) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
 }
-.rail::after, .dock::after, .media-card::after, .rooms-card::after, .light-tile::after, .glance::after, .empty-room::after, .weather-compact::after {
+.rail::after, .dock::after, .media-card::after, .rooms-card::after, .light-tile::after, .glance::after, .custom-card::after, .empty-room::after, .weather-compact::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
   background: radial-gradient(360px circle at var(--px, 20%) var(--py, -30%), var(--spec) 0%, transparent 60%), linear-gradient(180deg, var(--sheen) 0%, transparent 34%);
   mix-blend-mode: normal;
 }
-.rail > *, .dock > *, .media-card > *, .rooms-card > *, .light-tile > *, .glance > *, .empty-room > *, .weather-compact > * { position: relative; z-index: 1; }
+.rail > *, .dock > *, .media-card > *, .rooms-card > *, .light-tile > *, .glance > *, .custom-card > *, .empty-room > *, .weather-compact > * { position: relative; z-index: 1; }
 
 /* Depth: panels are slabs that lean toward the pointer and sink when pressed. */
 .tiltable { transform: translateZ(0) scale(var(--press, 1)); }
@@ -373,7 +373,7 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 @container (max-width: 680px) { .bento > .rooms-card { height: auto; min-height: 0; } }
 
 @media (prefers-reduced-transparency: reduce) {
-  .rail, .dock, .media-card, .rooms-card, .light-tile, .glance, .empty-room, .weather-compact, .activity { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .rail, .dock, .media-card, .rooms-card, .light-tile, .glance, .custom-card, .empty-room, .weather-compact, .activity { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 /* Lensed glass (Chromium; see lens.ts): the backdrop is bent at the rim, so the material can be
@@ -401,3 +401,9 @@ main > :has(+ .dock) { margin-bottom: 30px; }
 .door-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; }
 .door-chip.open { color: #c46f00; }
 .door-chip.open::before { background: #ff9f0a; opacity: 1; box-shadow: 0 0 0 3px rgba(255, 159, 10, .2); }
+
+/* Cards you add with the `cards:` option: any Home Assistant card inside a glass panel. */
+.bento > .custom-card { order: 11; padding: 18px; overflow: hidden; }
+.custom-card h2 { margin: 0 0 12px; font-size: 17px; font-weight: 600; }
+.custom-card > :not(h2) { display: block; --ha-card-background: transparent; --ha-card-box-shadow: none; --ha-card-border-width: 0; }
+.custom-error { margin: 0; color: var(--muted); font-size: 13px; }
