@@ -7,7 +7,7 @@ import glass from './glass.css' with { type: 'text' };
  * (so a warm day visibly sits to the right of a cold one). Forecasts come from
  * weather.get_forecasts and refresh every 30 minutes or when the entity updates.
  */
-export interface WeatherConfig { type?: string; entity: string; name?: string; }
+export interface WeatherConfig { type?: string; entity: string; name?: string; /** 'auto' follows the Home Assistant theme's dark/light mode (for use outside the Flatwhite page). */ appearance?: 'auto'; /** Dashboard path to open when the card is tapped, instead of the more-info dialog. */ navigation_path?: string; }
 
 interface Forecast { datetime: string; condition?: string; temperature?: number; templow?: number; precipitation?: number; wind_speed?: number; }
 
@@ -72,7 +72,7 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     this.build();
     this.update();
   }
-  set hass(value: Hass) { this.data = value; this.update(); }
+  set hass(value: Hass) { this.data = value; if (this.config.appearance === 'auto') this.applyAppearance(); this.update(); }
   get hass() { return this.data as Hass; }
   connectedCallback() { this.build(); this.update(); if (!this.timer) this.timer = setInterval(() => { this.fetchedAt = 0; this.update(); }, 30 * 60000); }
   disconnectedCallback() { if (this.timer) clearInterval(this.timer); this.timer = undefined; }
@@ -81,10 +81,30 @@ export class FlatwhiteWeatherCard extends HTMLElement {
   private get entity(): Entity | undefined { return this.data?.states[this.config.entity]; }
   private get locale() { return this.data?.locale?.language || navigator.language; }
 
+  private open() {
+    const path = this.config.navigation_path;
+    if (!path) { moreInfo(this, this.config.entity); return; }
+    history.pushState(null, '', path);
+    window.dispatchEvent(new CustomEvent('location-changed', { detail: { replace: false } }));
+  }
+
+  /** Dark when the active theme's text colour is light (works for any theme, whatever the mode setting says). */
+  private themeIsDark() {
+    const probe = document.createElement('span');
+    probe.style.color = getComputedStyle(this).getPropertyValue('--primary-text-color').trim();
+    const valid = Boolean(probe.style.color);
+    this.root.append(probe);
+    const m = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g);
+    probe.remove();
+    if (!valid || !m) return Boolean((this.data as unknown as { themes?: { darkMode?: boolean } } | undefined)?.themes?.darkMode);
+    const [r, g, b] = m.map(Number);
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 140;
+  }
+
   private applyAppearance() {
     const card = this.nodes.card;
     if (!card) return;
-    const dark = this.getAttribute('appearance') === 'dark';
+    const dark = this.config.appearance === 'auto' ? this.themeIsDark() : this.getAttribute('appearance') === 'dark';
     card.classList.toggle('dark', dark);
     card.classList.toggle('light', !dark);
   }
@@ -99,7 +119,8 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     const now = el('button', 'now');
     now.type = 'button';
     now.setAttribute('aria-label', 'Open weather details');
-    now.addEventListener('click', () => moreInfo(this, this.config.entity));
+    now.addEventListener('click', () => this.open());
+    card.addEventListener('click', e => { if (this.config.navigation_path && !(e.target as HTMLElement).closest('button')) this.open(); });
     this.nodes.glyph = el('span', 'glyph');
     const reading = el('div', 'reading');
     this.nodes.temp = el('span', 'temp');
