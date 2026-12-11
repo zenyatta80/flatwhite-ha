@@ -54,9 +54,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 @container (max-width: 640px) {
   .weather { grid-template-columns: 1fr; }
-  .hours { margin-top: 0; padding: 10px 4px; grid-auto-columns: 1fr; }
-  .days { align-content: start; }
-  .day { padding: 6px 4px; }
+  .hours { margin-top: 0; }
 }
 @container (max-width: 380px) {
   .temp { font-size: 52px; }
