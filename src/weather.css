@@ -62,3 +62,8 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   .glyph ha-icon { --mdc-icon-size: 58px; }
   .day { grid-template-columns: 44px 26px 36px 26px minmax(40px, 1fr) 26px; gap: 6px; }
 }
+
+/* flat: no rim, highlight or glow, just a quiet glass panel */
+.weather.flat::before, .weather.flat::after { display: none; }
+.weather.flat { box-shadow: inset 0 0 0 1px var(--rim-low); }
+.weather.flat .glyph { filter: none; }

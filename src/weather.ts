@@ -7,7 +7,7 @@ import glass from './glass.css' with { type: 'text' };
  * (so a warm day visibly sits to the right of a cold one). Forecasts come from
  * weather.get_forecasts and refresh every 30 minutes or when the entity updates.
  */
-export interface WeatherConfig { type?: string; entity: string; name?: string; /** 'auto' follows the Home Assistant theme's dark/light mode (for use outside the Flatwhite page). */ appearance?: 'auto'; /** Dashboard path to open when the card is tapped, instead of the more-info dialog. */ navigation_path?: string; }
+export interface WeatherConfig { type?: string; entity: string; name?: string; /** 'auto' follows the Home Assistant theme's dark/light mode (for use outside the Flatwhite page). */ appearance?: 'auto'; /** Drop the glass rim, specular highlight and glow for a flat panel. */ flat?: boolean; /** Dashboard path to open when the card is tapped, instead of the more-info dialog. */ navigation_path?: string; }
 
 interface Forecast { datetime: string; condition?: string; temperature?: number; templow?: number; precipitation?: number; wind_speed?: number; }
 
@@ -113,7 +113,7 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     if (this.nodes.card || !this.config.entity) return;
     const style = el('style');
     style.textContent = css + glass;
-    const card = el('article', 'weather light');
+    const card = el('article', this.config.flat ? 'weather light flat' : 'weather light');
     this.nodes.card = card;
 
     const now = el('button', 'now');
