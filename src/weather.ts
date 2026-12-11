@@ -201,9 +201,9 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     if (Number.isFinite(Number(a.uv_index))) { const f = el('span', 'fact'); f.append(icon('mdi:sun-wireless-outline'), el('span', '', `UV ${Math.round(Number(a.uv_index))}`)); f.title = 'UV index'; facts.push(f); }
     n.facts.replaceChildren(...facts);
 
-    // Hours: now plus the next 9.
+    // Hours: now plus the next 5.
     const hourFmt = new Intl.DateTimeFormat(this.locale, { hour: '2-digit' });
-    const upcoming = this.hourly.filter((h) => new Date(h.datetime).getTime() > now.getTime() - 30 * 60000).slice(0, 10);
+    const upcoming = this.hourly.filter((h) => new Date(h.datetime).getTime() > now.getTime() - 30 * 60000).slice(0, 6);
     n.hours.replaceChildren(...upcoming.map((h, i) => {
       const when = new Date(h.datetime);
       const cell = el('div', 'hour');
