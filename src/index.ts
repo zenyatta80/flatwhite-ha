@@ -7,6 +7,7 @@ import {FlatwhiteDishwasherCard} from './dishwasher';
 import {FlatwhiteWeatherCard} from './weather';
 import {FlatwhitePrinterCard} from './printer';
 import {FlatwhiteNetworkCard} from './network';
+import {FlatwhiteMediaCard} from './media';
 if(!customElements.get('flatwhite-coffee-card'))customElements.define('flatwhite-coffee-card',FlatwhiteCoffeeCard);
 // The home card creates the Tesla card with `new`, so the element must be defined before any home card builds.
 if(!customElements.get('flatwhite-tesla-card'))customElements.define('flatwhite-tesla-card',FlatwhiteTeslaCard);
@@ -16,6 +17,7 @@ if(!customElements.get('flatwhite-dishwasher-card'))customElements.define('flatw
 if(!customElements.get('flatwhite-printer-card'))customElements.define('flatwhite-printer-card',FlatwhitePrinterCard);
 if(!customElements.get('flatwhite-network-card'))customElements.define('flatwhite-network-card',FlatwhiteNetworkCard);
 if(!customElements.get('flatwhite-weather-card'))customElements.define('flatwhite-weather-card',FlatwhiteWeatherCard);
+if(!customElements.get('flatwhite-media-card'))customElements.define('flatwhite-media-card',FlatwhiteMediaCard);
 if(!customElements.get('flatwhite-home-card'))customElements.define('flatwhite-home-card',FlatwhiteHomeCard);
 const registry=(window as any).customCards||((window as any).customCards=[]);
 if(!registry.some((c:any)=>c.type==='flatwhite-coffee-card'))registry.push({type:'flatwhite-coffee-card',name:'La Marzocco',description:'Micra, original Mini and Mini R. Real finishes and machine controls.',preview:true});

@@ -1,0 +1,47 @@
+:host { display: block; height: 100%; container-type: inline-size; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+/* Flat glass panel: no rim, highlight or glow. */
+.media {
+  height: 100%; position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+  padding: 20px 20px 16px; border-radius: 28px; color: var(--fg);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%);
+  box-shadow: inset 0 0 0 1px var(--rim-low);
+}
+.media-head h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; font-weight: 700; }
+.speakers { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; margin-top: 12px; border-radius: 20px; background: var(--well); box-shadow: inset 0 0 0 1px var(--rim-low); }
+.speaker {
+  -webkit-appearance: none; appearance: none; border: 0; background: transparent; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px 7px; border-radius: 16px; min-width: 0; font-size: 11px; font-weight: 600;
+}
+.speaker-glyph { height: 26px; display: grid; place-items: center; color: var(--muted); }
+.speaker-glyph ha-icon { --mdc-icon-size: 24px; }
+.speaker-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .speaker:hover:not(.selected) { background: var(--well-hover); } }
+.speaker.selected { background: var(--raised); color: var(--fg); box-shadow: inset 0 1px 0 var(--rim-soft); }
+.speaker.playing .speaker-name::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 5px; border-radius: 50%; background: var(--active); vertical-align: middle; }
+.media-display { display: flex; align-items: center; gap: 14px; margin: 16px 0 12px; min-width: 0; }
+.album { flex: 0 0 84px; height: 84px; display: grid; place-items: center; background: var(--well); border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--rim-low); }
+.album img { width: 100%; height: 100%; object-fit: cover; }
+.album-fallback { color: var(--muted); display: grid; place-items: center; }
+.album-fallback ha-icon { --mdc-icon-size: 34px; }
+.track { min-width: 0; }
+.track-title { font-size: 18px; letter-spacing: -.02em; font-weight: 650; line-height: 1.22; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.track-artist { color: var(--muted); font-size: 13px; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.transport { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 4px 0 14px; }
+.icon-button, .play-button { border: 0; display: grid; place-items: center; color: var(--fg); }
+.transport .icon-button { width: 44px; height: 44px; border-radius: 50%; background: transparent; }
+@media (hover: hover) { .transport .icon-button:hover:not(:disabled) { background: var(--well); } }
+.transport ha-icon { --mdc-icon-size: 26px; }
+.play-button { width: 56px; height: 56px; border-radius: 50%; background: var(--raised); box-shadow: inset 0 0 0 1px var(--rim-low); }
+.play-button ha-icon { --mdc-icon-size: 28px; }
+button:disabled { opacity: .4; cursor: default; }
+.volume { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.volume input { flex: 1; min-width: 0; --h: 10px; }
+.volume-value { font-size: 12px; font-weight: 600; min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+.open-player { align-self: center; margin-top: 10px; font-size: 12px; font-weight: 600; border: 0; background: none; color: var(--muted); padding: 6px 10px; border-radius: 999px; }
+@media (hover: hover) { .open-player:hover { background: var(--well); color: var(--fg); } }
