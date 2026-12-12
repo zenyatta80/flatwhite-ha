@@ -248,8 +248,8 @@ export class FlatwhiteVacuumsCard extends HTMLElement {
     const bigImg = this.nodes.bigImg as HTMLImageElement;
     this.nodes.big.hidden = !pic;
     if (pic && bigImg.getAttribute('src') !== pic) bigImg.src = pic;
-    // With a big map the small tile is not needed.
-    this.nodes.map.hidden = !!pic;
+    // The status text and product photo are the header; no separate icon tile.
+    this.nodes.map.hidden = true;
     const product = this.nodes.product as HTMLImageElement;
     if (v.photo && product.dataset.src !== v.photo) { product.dataset.src = v.photo; bindPhoto(product, v.photo); }
     if (!v.photo) product.hidden = true;
