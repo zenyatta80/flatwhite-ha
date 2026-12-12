@@ -20,3 +20,4 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .activity-control { -webkit-appearance: none; appearance: none; width: 42px; height: 42px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--well); color: var(--fg); box-shadow: inset 0 0 0 1px var(--rim-low); margin-right: 2px; }
 .activity-control ha-icon { --mdc-icon-size: 22px; }
 @media (hover: hover) { .activity-control:hover { background: var(--well-hover); } }
+.activity-main.static { cursor: default; }
