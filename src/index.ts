@@ -3,6 +3,7 @@ import {FlatwhiteHomeCard} from './home';
 import {FlatwhiteTeslaCard} from './tesla';
 import {FlatwhiteVacuumCard} from './vacuum';
 import {FlatwhiteVacuumsCard} from './vacuums';
+import {FlatwhiteActivitiesCard} from './activities';
 import {FlatwhiteTvCard} from './tv';
 import {FlatwhiteDishwasherCard} from './dishwasher';
 import {FlatwhiteWeatherCard} from './weather';
@@ -14,6 +15,7 @@ if(!customElements.get('flatwhite-coffee-card'))customElements.define('flatwhite
 if(!customElements.get('flatwhite-tesla-card'))customElements.define('flatwhite-tesla-card',FlatwhiteTeslaCard);
 if(!customElements.get('flatwhite-vacuum-card'))customElements.define('flatwhite-vacuum-card',FlatwhiteVacuumCard);
 if(!customElements.get('flatwhite-vacuums-card'))customElements.define('flatwhite-vacuums-card',FlatwhiteVacuumsCard);
+if(!customElements.get('flatwhite-activities-card'))customElements.define('flatwhite-activities-card',FlatwhiteActivitiesCard);
 if(!customElements.get('flatwhite-tv-card'))customElements.define('flatwhite-tv-card',FlatwhiteTvCard);
 if(!customElements.get('flatwhite-dishwasher-card'))customElements.define('flatwhite-dishwasher-card',FlatwhiteDishwasherCard);
 if(!customElements.get('flatwhite-printer-card'))customElements.define('flatwhite-printer-card',FlatwhitePrinterCard);
@@ -24,6 +26,7 @@ if(!customElements.get('flatwhite-home-card'))customElements.define('flatwhite-h
 const registry=(window as any).customCards||((window as any).customCards=[]);
 if(!registry.some((c:any)=>c.type==='flatwhite-coffee-card'))registry.push({type:'flatwhite-coffee-card',name:'La Marzocco',description:'Micra, original Mini and Mini R. Real finishes and machine controls.',preview:true});
 if(!registry.some((c:any)=>c.type==='flatwhite-tesla-card'))registry.push({type:'flatwhite-tesla-card',name:'Tesla',description:'Battery, range, charging, lock, sentry, climate and quick actions for a Tesla Fleet car.',preview:false});
+if(!registry.some((c:any)=>c.type==='flatwhite-activities-card'))registry.push({type:'flatwhite-activities-card',name:'Live activities',description:'Pills for what is playing and appliances that are running, with time left. Hides itself when nothing is going on.',preview:false});
 if(!registry.some((c:any)=>c.type==='flatwhite-vacuums-card'))registry.push({type:'flatwhite-vacuums-card',name:'Robot vacuums',description:'Several robot vacuums in one card: map, status, start / pause / dock, settings and quick cleans. Works with any integration.',preview:false});
 if(!registry.some((c:any)=>c.type==='flatwhite-vacuum-card'))registry.push({type:'flatwhite-vacuum-card',name:'Robot vacuum',description:'Live map, rooms, start / pause / dock and cleaning mode for Dreame and Mova vacuums.',preview:false});
 if(!registry.some((c:any)=>c.type==='flatwhite-tv-card'))registry.push({type:'flatwhite-tv-card',name:'TV',description:'Your TV showing today\'s Two of a Kind illustration, with power, volume, apps and sources.',preview:false});
