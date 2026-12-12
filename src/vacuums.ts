@@ -14,6 +14,8 @@ export interface VacuumsConfig {
   title?: string;
   hide_title?: boolean;
   appearance?: 'auto';
+  /** Dashboard path (or #popup hash) opened when the status tile is tapped; defaults to the more-info dialog. */
+  navigation_path?: string;
   vacuums: {
     entity: string;
     name?: string;
@@ -21,6 +23,8 @@ export interface VacuumsConfig {
     battery?: string;
     /** image entity with the live map */
     map?: string;
+    /** Dashboard popup hash (or path) opened when this vacuum's status tile is tapped; falls back to the card-level navigation_path, then the more-info dialog. */
+    popup?: string;
     /** product photo shown beside the status (a URL, e.g. /local/flatwhite-home/photos/vacuum.webp) */
     photo?: string;
     /** sensor with the room being cleaned */
@@ -31,8 +35,8 @@ export interface VacuumsConfig {
     error?: string;
     /** pickers: a select.* entity, or the vacuum entity itself for its suction (fan speed) */
     settings?: { entity: string; label?: string; icon?: string }[];
-    /** one-tap cleans: button.* (pressed) or script.* / scene.* (turned on) */
-    actions?: { entity: string; name?: string; icon?: string }[];
+    /** one-tap cleans: a button.* (pressed), a script.* / scene.* (turned on), or a service call */
+    actions?: { entity?: string; name?: string; icon?: string; call?: { service: string; data?: Record<string, unknown> } }[];
   }[];
 }
 
@@ -107,7 +111,12 @@ export class FlatwhiteVacuumsCard extends HTMLElement {
     card.append(tabs);
 
     const hero = el('button', 'hero'); hero.type = 'button'; hero.setAttribute('aria-label', 'Vacuum details');
-    hero.addEventListener('click', () => moreInfo(this, this.selected));
+    hero.addEventListener('click', () => {
+      const path = this.current().popup || this.config.navigation_path;
+      if (!path) { moreInfo(this, this.selected); return; }
+      history.pushState(null, '', path.startsWith('#') ? `${location.pathname}${location.search}${path}` : path);
+      window.dispatchEvent(new CustomEvent('location-changed', { detail: { replace: false } }));
+    });
     const map = el('div', 'map');
     const img = el('img'); img.alt = 'Live map'; img.hidden = true;
     const fallback = el('span', 'map-fallback'); fallback.append(icon('mdi:robot-vacuum'));
@@ -153,8 +162,14 @@ export class FlatwhiteVacuumsCard extends HTMLElement {
     finally { this.busy = false; this.update(); }
   }
 
-  private async press(entity: string) {
+  private async press(action: { entity?: string; call?: { service: string; data?: Record<string, unknown> } }) {
     if (!this.data) return;
+    if (action.call) {
+      const [d, svc] = action.call.service.split('.');
+      try { await this.data.callService(d, svc, { entity_id: this.selected, ...(action.call.data || {}) }); } catch { /* ignore */ }
+      return;
+    }
+    const entity = action.entity || '';
     const [domain] = entity.split('.');
     try {
       if (domain === 'button') await this.data.callService('button', 'press', { entity_id: entity });
@@ -200,8 +215,8 @@ export class FlatwhiteVacuumsCard extends HTMLElement {
     const actions = this.nodes.actions; actions.replaceChildren();
     for (const a of v.actions || []) {
       const b = el('button', 'action'); b.type = 'button';
-      b.append(icon(a.icon || 'mdi:broom'), el('span', '', a.name || this.entity(a.entity)?.attributes.friendly_name || a.entity));
-      b.addEventListener('click', () => { void this.press(a.entity); b.classList.add('sent'); setTimeout(() => b.classList.remove('sent'), 1200); });
+      b.append(icon(a.icon || 'mdi:broom'), el('span', '', a.name || this.entity(a.entity)?.attributes.friendly_name || a.entity || 'Clean'));
+      b.addEventListener('click', () => { void this.press(a); b.classList.add('sent'); setTimeout(() => b.classList.remove('sent'), 1200); });
       actions.append(b);
     }
     actions.hidden = !actions.childElementCount;
