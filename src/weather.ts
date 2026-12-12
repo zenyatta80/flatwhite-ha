@@ -80,6 +80,11 @@ export class FlatwhiteWeatherCard extends HTMLElement {
 
   private get entity(): Entity | undefined { return this.data?.states[this.config.entity]; }
   private get locale() { return this.data?.locale?.language || navigator.language; }
+  /** Follow the user's HA time format (Profile > General): '12', '24', or 'language' / 'system' (locale default). */
+  private get hour12(): boolean | undefined {
+    const f = (this.data?.locale as { time_format?: string } | undefined)?.time_format;
+    return f === '12' ? true : f === '24' ? false : undefined;
+  }
 
   private open() {
     const path = this.config.navigation_path;
@@ -202,7 +207,7 @@ export class FlatwhiteWeatherCard extends HTMLElement {
     n.facts.replaceChildren(...facts);
 
     // Hours: now plus the next 5.
-    const hourFmt = new Intl.DateTimeFormat(this.locale, { hour: '2-digit' });
+    const hourFmt = new Intl.DateTimeFormat(this.locale, { hour: '2-digit', hour12: this.hour12 });
     const upcoming = this.hourly.filter((h) => new Date(h.datetime).getTime() > now.getTime() - 30 * 60000).slice(0, 6);
     n.hours.replaceChildren(...upcoming.map((h, i) => {
       const when = new Date(h.datetime);
