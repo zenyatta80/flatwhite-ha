@@ -6,7 +6,7 @@ import glass from './glass.css' with { type: 'text' };
  * Now playing, as in the Flatwhite home page: a speaker selector, artwork, track, transport and volume.
  * Standalone so it can sit on any dashboard. Always flat (no rim or glow).
  */
-export interface MediaConfig { type?: string; title?: string; appearance?: 'auto'; media: { entity: string; name?: string; /** Dashboard popup hash (e.g. "#kitchen_media_player") to open instead of the more-info dialog. */ popup?: string }[]; }
+export interface MediaConfig { type?: string; title?: string; /** Omit the card's own heading (e.g. when the dashboard supplies a section title). */ hide_title?: boolean; appearance?: 'auto'; media: { entity: string; name?: string; /** Dashboard popup hash (e.g. "#kitchen_media_player") to open instead of the more-info dialog. */ popup?: string }[]; }
 
 function validState(s?: string) { return !!s && s !== 'unknown' && s !== 'unavailable'; }
 const OFFISH = ['off', 'unavailable', 'unknown', 'standby'];
@@ -55,7 +55,7 @@ export class FlatwhiteMediaCard extends HTMLElement {
     this.nodes.card = card;
     const head = el('div', 'media-head');
     head.append(el('h2', '', this.config.title || 'Listening'));
-    card.append(head);
+    if (!this.config.hide_title) card.append(head);
 
     const speakers = el('div', 'speakers');
     speakers.setAttribute('role', 'radiogroup');
