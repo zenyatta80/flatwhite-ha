@@ -28,9 +28,9 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .fact ha-icon { --mdc-icon-size: 17px; color: var(--muted); transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
 
 /* Hours */
-.hours { margin-top: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(46px, 1fr); gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 12px 6px; border-radius: 22px; background: var(--well); box-shadow: inset 0 0 0 1px var(--rim-low); }
+.hours { margin-top: auto; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 10px) / 6); gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 12px 6px; border-radius: 22px; background: var(--well); box-shadow: inset 0 0 0 1px var(--rim-low); }
 .hours::-webkit-scrollbar { display: none; }
-.hour { display: grid; justify-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.hour { scroll-snap-align: start; display: grid; justify-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
 .htime { font-size: 12px; font-weight: 600; color: var(--muted); }
 .hour:first-child .htime { color: var(--fg); }
 .hglyph { color: var(--tint); }
