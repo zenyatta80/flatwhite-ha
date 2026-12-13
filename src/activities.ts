@@ -11,6 +11,8 @@ export interface ActivitiesConfig {
   type?: string;
   appearance?: 'auto';
   media?: { entity: string; name?: string; popup?: string }[];
+  /** Entities (scripts, switches, booleans) that, while 'on', hide the now-playing pills, e.g. a script that is announcing over the speakers. */
+  hide_media_when?: string[];
   /** Vacuums that are mid-job (cleaning, paused or stopped off the dock) get a pill; tapping it opens `popup`. */
   vacuums?: { entity: string; name?: string; room?: string; popup?: string }[];
   appliances?: {
@@ -84,7 +86,8 @@ export class FlatwhiteActivitiesCard extends HTMLElement {
 
   private pills(): Pill[] {
     const out: Pill[] = [];
-    for (const m of this.config.media || []) {
+    const muted = (this.config.hide_media_when || []).some(id => this.entity(id)?.state === 'on');
+    for (const m of muted ? [] : this.config.media || []) {
       const e = this.entity(m.entity);
       if (e?.state !== 'playing') continue;
       const title = e.attributes.media_title || m.name || 'Playing';
